@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate Gear – ReBounce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      background: #f7f7f5;
+      padding: 64px 48px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .page-hero .breadcrumb { font-size: 13px; color: #888; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: #3a7d44; }
+    .page-hero h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; margin-bottom: 16px; }
+    .page-hero p  { font-size: 17px; color: #555; line-height: 1.65; max-width: 600px; }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 48px 64px;
+    }
+    .donate-card {
+      background: #fff;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 32px 28px;
+    }
+    .donate-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .donate-card p  { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+    .btn-green {
+      display: inline-block;
+      background: #3a7d44;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 24px;
+      border-radius: 24px;
+    }
+    .btn-green:hover { background: #2e6338; }
+
+    @media (max-width: 768px) {
+      .donate-grid { grid-template-columns: 1fr; padding: 0 20px 48px; }
+      .page-hero { padding: 40px 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="find-a-bin.html">Find a Bin</a></li>
+    <li class="active"><a href="donate-gear.html">Donate Gear</a></li>
+    <li>
+      <button class="nav-link-btn" onclick="toggleDropdown(this)">Shop Pre-loved <span class="arrow">▼</span></button>
+      <ul class="dropdown-menu">
+        <li><div class="dropdown-divider">Rackets <span class="sub-arrow">›</span></div></li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+    <li><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="apply-for-bin.html" class="btn-apply">Apply for a bin</a></div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="impact-ticker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<main class="page-content">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Donate Gear</div>
+    <h1>Donate your sports gear</h1>
+    <p>Got a racket gathering dust? A cricket bat your child has grown out of? Drop it in a ReBounce bin or arrange a pickup — we'll make sure it reaches a child who'll use it.</p>
+  </div>
+
+  <div class="donate-grid">
+    <div class="donate-card">
+      <h3>🗑️ Drop at a bin</h3>
+      <p>Find your nearest ReBounce collection bin at schools, sports clubs and housing societies across Kolkata. No registration needed — just drop and go.</p>
+      <a href="find-a-bin.html" class="btn-green">Find a Bin</a>
+    </div>
+    <div class="donate-card">
+      <h3>🚐 Schedule a pickup</h3>
+      <p>Have a large donation or can't reach a bin? We'll come to you. Fill in your details and our team will arrange a convenient time to collect.</p>
+      <a href="apply-for-bin.html" class="btn-green">Request Pickup</a>
+    </div>
+    <div class="donate-card">
+      <h3>✅ What we accept</h3>
+      <p>Badminton & tennis rackets, cricket bats, stumps, hockey sticks, roller skates, footballs, basketballs, shuttlecocks, sports bags and more.</p>
+    </div>
+    <div class="donate-card">
+      <h3>❌ What we don't accept</h3>
+      <p>Broken beyond repair, heavily water-damaged or mouldy items. When in doubt, bring it and we'll assess on the spot.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function toggleDropdown(btn) { btn.closest('li').classList.toggle('open'); }
+</script>
+</body>
+</html>

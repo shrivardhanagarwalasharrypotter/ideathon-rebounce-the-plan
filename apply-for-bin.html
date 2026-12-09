@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for a Bin – ReBounce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .apply-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+    .breadcrumb { font-size: 13px; color: #888; margin-bottom: 20px; }
+    .breadcrumb a { color: #3a7d44; }
+
+    .apply-wrap h1 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; margin-bottom: 10px; }
+    .apply-wrap .sub { font-size: 16px; color: #555; line-height: 1.65; margin-bottom: 36px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 6px;
+      letter-spacing: .3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1a1a1a;
+      transition: border-color .15s;
+      background: #fff;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3a7d44;
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      display: inline-block;
+      background: #3a7d44;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 36px;
+      border-radius: 32px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: #2e6338; transform: translateY(-1px); }
+
+    .success-msg {
+      display: none;
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+    .success-msg h3 { color: #15803d; font-size: 18px; margin-bottom: 6px; }
+    .success-msg p  { color: #166534; font-size: 14px; }
+
+    @media (max-width: 540px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="find-a-bin.html">Find a Bin</a></li>
+    <li><a href="donate-gear.html">Donate Gear</a></li>
+    <li>
+      <button class="nav-link-btn" onclick="toggleDropdown(this)">Shop Pre-loved <span class="arrow">▼</span></button>
+      <ul class="dropdown-menu">
+        <li><div class="dropdown-divider">Rackets <span class="sub-arrow">›</span></div></li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+    <li><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="apply-for-bin.html" class="btn-apply" style="background:#3a7d44;color:#fff;">Apply for a bin</a></div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="impact-ticker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<main class="page-content" style="background:#f7f7f5;">
+  <div class="apply-wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Apply for a Bin</div>
+    <h1>Apply for a ReBounce bin</h1>
+    <p class="sub">We install, maintain and collect — at no cost to your institution. Fill in the form and our team will be in touch within 2 working days.</p>
+
+    <form id="applyForm" onsubmit="submitForm(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="contactName">Your name *</label>
+          <input type="text" id="contactName" placeholder="e.g. Priya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone number *</label>
+          <input type="tel" id="contactPhone" placeholder="+91 98XXX XXXXX" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="contactEmail">Email address *</label>
+        <input type="email" id="contactEmail" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="orgName">Institution / organisation name *</label>
+        <input type="text" id="orgName" placeholder="e.g. DPS Ballygunge" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="orgType">Type of institution *</label>
+          <select id="orgType" required>
+            <option value="">Select one…</option>
+            <option value="school">School</option>
+            <option value="club">Sports Club</option>
+            <option value="society">Housing Society</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="orgArea">Area / neighbourhood *</label>
+          <input type="text" id="orgArea" placeholder="e.g. Salt Lake, Sector V" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="orgAddress">Full address</label>
+        <textarea id="orgAddress" placeholder="Street address, landmark…"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Anything else we should know?</label>
+        <textarea id="notes" placeholder="Footfall, existing sports programme, preferred placement area…"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Application →</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <h3>✅ Application received!</h3>
+      <p>Thank you — our team will review your application and contact you within 2 working days on the phone or email you provided.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function toggleDropdown(btn) { btn.closest('li').classList.toggle('open'); }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('applyForm');
+    const success = document.getElementById('successMsg');
+    form.style.display = 'none';
+    success.style.display = 'block';
+    success.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

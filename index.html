@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReBounce – Giving Sports Gear a Second Life</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- Hero ---- */
+    .hero {
+      min-height: calc(100vh - 96px);
+      background: #f7f7f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 48px;
+      gap: 20px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #3a7d44;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #1a1a1a;
+      max-width: 740px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #3a7d44;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: #555;
+      max-width: 500px;
+      line-height: 1.65;
+      margin-top: 4px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      background: #3a7d44;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 32px;
+      border-radius: 32px;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #2e6338; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 2px solid #1a1a1a;
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 32px;
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: #1a1a1a; color: #fff; }
+
+    /* Stats strip */
+    .stats-strip {
+      display: flex;
+      gap: 48px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 28px 32px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num  { font-size: 34px; font-weight: 800; color: #1a1a1a; }
+    .stat-num  span { color: #3a7d44; }
+    .stat-lbl  { font-size: 13px; color: #777; margin-top: 2px; }
+
+    /* How it works */
+    .how-section {
+      background: #fff;
+      padding: 72px 48px;
+      text-align: center;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #3a7d44;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 48px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: #f7f7f5;
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .step-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #d4e000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 24px;
+    }
+
+    .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .step-card p  { font-size: 14px; color: #666; line-height: 1.6; }
+
+    /* CTA band */
+    .cta-band {
+      background: #1a1a1a;
+      color: #fff;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .cta-band h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin-bottom: 12px; }
+    .cta-band p  { color: #aaa; margin-bottom: 28px; font-size: 16px; }
+
+    @media (max-width: 768px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .stats-strip { gap: 28px; padding: 20px; }
+      .how-section { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li class="active"><a href="index.html">Home</a></li>
+    <li><a href="find-a-bin.html">Find a Bin</a></li>
+    <li><a href="donate-gear.html">Donate Gear</a></li>
+    <li>
+      <button class="nav-link-btn" onclick="toggleDropdown(this)" aria-haspopup="true">
+        Shop Pre-loved <span class="arrow">▼</span>
+      </button>
+      <ul class="dropdown-menu">
+        <li><div class="dropdown-divider">Rackets <span class="sub-arrow">›</span></div></li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+    <li><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="apply-for-bin.html" class="btn-apply">Apply for a bin</a>
+  </div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- IMPACT TICKER -->
+<div class="impact-ticker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span>
+    <span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<main class="page-content">
+  <section class="hero">
+    <div class="hero-eyebrow">Kolkata · Circular Sports Economy</div>
+    <h1>Give your old gear<br>a <em>second life</em></h1>
+    <p class="hero-sub">ReBounce collects unwanted sports equipment from schools, clubs and homes — refurbishes it and passes it on free to kids who need it most.</p>
+    <div class="hero-buttons">
+      <a href="find-a-bin.html" class="btn-primary">Find a Bin near you</a>
+      <a href="donate-gear.html" class="btn-outline">Donate Gear</a>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num" id="n1">342<span>+</span></div>
+        <div class="stat-lbl">Rackets rescued</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="n2">89</div>
+        <div class="stat-lbl">Given free to kids</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="n3">215<span>kg</span></div>
+        <div class="stat-lbl">Gear recycled</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="n4">12</div>
+        <div class="stat-lbl">Bins installed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- HOW IT WORKS ---- -->
+  <section class="how-section">
+    <div class="section-label">The process</div>
+    <div class="section-title">How ReBounce works</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">🗑️</div>
+        <h3>Drop your gear</h3>
+        <p>Find a ReBounce bin at a school, club or housing society near you and drop in your unwanted sports equipment.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🔧</div>
+        <h3>We refurbish it</h3>
+        <p>Our team inspects, cleans and repairs each item — rackets restrung, bats re-gripped, skates serviced.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🎁</div>
+        <h3>Kids get it free</h3>
+        <p>Refurbished gear goes free to children from low-income families via partner NGOs and government schools.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- CTA BAND ---- -->
+  <section class="cta-band">
+    <h2>Does your school or club want a bin?</h2>
+    <p>We install, maintain and collect — at no cost to you.</p>
+    <a href="apply-for-bin.html" class="btn-primary">Apply for a bin →</a>
+  </section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  /* Mobile nav */
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function toggleDropdown(btn) {
+    btn.closest('li').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

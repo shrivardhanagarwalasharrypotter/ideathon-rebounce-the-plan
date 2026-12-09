@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Institutions – ReBounce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero { background: #f7f7f5; padding: 64px 48px 48px; }
+    .page-hero .breadcrumb { font-size: 13px; color: #888; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: #3a7d44; }
+    .page-hero h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; margin-bottom: 16px; }
+    .page-hero p  { font-size: 17px; color: #555; line-height: 1.65; max-width: 580px; }
+
+    .inst-section { padding: 56px 48px; background: #fff; }
+    .inst-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 32px; }
+
+    .inst-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .inst-card {
+      background: #f7f7f5;
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    .inst-card .inst-icon { font-size: 36px; margin-bottom: 14px; }
+    .inst-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .inst-card p  { font-size: 14px; color: #666; line-height: 1.6; }
+
+    .inst-cta {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .inst-cta h3 { color: #fff; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .inst-cta p  { color: #aaa; font-size: 15px; }
+    .btn-yellow {
+      display: inline-block;
+      background: #d4e000;
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 28px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-yellow:hover { background: #c8d400; }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 40px 20px 28px; }
+      .inst-section { padding: 40px 20px; }
+      .inst-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="find-a-bin.html">Find a Bin</a></li>
+    <li><a href="donate-gear.html">Donate Gear</a></li>
+    <li>
+      <button class="nav-link-btn" onclick="toggleDropdown(this)">Shop Pre-loved <span class="arrow">▼</span></button>
+      <ul class="dropdown-menu">
+        <li><div class="dropdown-divider">Rackets <span class="sub-arrow">›</span></div></li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+    <li class="active"><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="apply-for-bin.html" class="btn-apply">Apply for a bin</a></div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="impact-ticker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<main class="page-content">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a> › For Institutions</div>
+    <h1>Partner with ReBounce</h1>
+    <p>Schools, sports clubs and housing societies can host a ReBounce collection bin at zero cost. We handle installation, collection and reporting — you just provide the space.</p>
+  </div>
+
+  <div class="inst-section">
+    <h2>Who can partner with us?</h2>
+    <div class="inst-cards">
+      <div class="inst-card">
+        <div class="inst-icon">🏫</div>
+        <h3>Schools</h3>
+        <p>Ideal for end-of-year clear-outs. Students, staff and parents can donate. Schools receive an impact certificate every term.</p>
+      </div>
+      <div class="inst-card">
+        <div class="inst-icon">🏟️</div>
+        <h3>Sports Clubs</h3>
+        <p>Members upgrade gear regularly. A ReBounce bin captures the old equipment and keeps it in circulation rather than landfill.</p>
+      </div>
+      <div class="inst-card">
+        <div class="inst-icon">🏢</div>
+        <h3>Housing Societies</h3>
+        <p>A convenient common-area drop point for residents. We pick up once a month and share a summary of what was collected and redistributed.</p>
+      </div>
+    </div>
+
+    <div class="inst-cta">
+      <div>
+        <h3>Ready to host a bin?</h3>
+        <p>Fill in a short form and our team will be in touch within 2 working days.</p>
+      </div>
+      <a href="apply-for-bin.html" class="btn-yellow">Apply for a bin →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function toggleDropdown(btn) { btn.closest('li').classList.toggle('open'); }
+</script>
+</body>
+</html>

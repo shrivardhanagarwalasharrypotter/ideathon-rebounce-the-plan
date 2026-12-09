@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Pre-loved – ReBounce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero { background: #f7f7f5; padding: 64px 48px 48px; }
+    .page-hero .breadcrumb { font-size: 13px; color: #888; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: #3a7d44; }
+    .page-hero h1 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; margin-bottom: 16px; }
+    .page-hero p  { font-size: 17px; color: #555; line-height: 1.65; max-width: 580px; }
+
+    /* Category tabs */
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 24px 48px 0;
+      border-bottom: 1px solid #e5e5e5;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+    .cat-tab {
+      padding: 10px 20px;
+      border-radius: 24px 24px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: none;
+      transition: color .15s;
+    }
+    .cat-tab:hover { color: #1a1a1a; }
+    .cat-tab.active { color: #3a7d44; border-color: #e5e5e5; background: #fff; border-bottom: 2px solid #fff; }
+
+    /* Product grid */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 32px 48px 64px;
+      background: #fff;
+    }
+
+    .product-card {
+      border: 1.5px solid #e5e5e5;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow .2s;
+      cursor: pointer;
+    }
+    .product-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.1); }
+
+    .product-img {
+      height: 160px;
+      background: #f0f0ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .product-info { padding: 14px 16px; }
+    .product-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .product-desc { font-size: 12px; color: #888; margin-bottom: 10px; line-height: 1.5; }
+    .product-price { font-size: 15px; font-weight: 800; color: #3a7d44; }
+    .product-price .original { font-size: 12px; color: #aaa; text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+
+    .free-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: 40px 20px 28px; }
+      .cat-tabs  { padding: 20px 20px 0; }
+      .shop-grid { padding: 24px 20px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="find-a-bin.html">Find a Bin</a></li>
+    <li><a href="donate-gear.html">Donate Gear</a></li>
+    <li class="active">
+      <button class="nav-link-btn" onclick="toggleDropdown(this)">Shop Pre-loved <span class="arrow">▼</span></button>
+      <ul class="dropdown-menu">
+        <li><div class="dropdown-divider">Rackets <span class="sub-arrow">›</span></div></li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+    <li><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+  <div class="nav-cta"><a href="apply-for-bin.html" class="btn-apply">Apply for a bin</a></div>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="impact-ticker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track">
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Rackets rescued <strong>342</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>89</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>215</strong></span><span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>12</strong></span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<main class="page-content">
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Shop Pre-loved</div>
+    <h1>Shop Pre-loved Gear</h1>
+    <p>Professionally inspected and refurbished sports equipment at a fraction of retail. Every purchase funds free gear for kids.</p>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="showCat('all', this)">All</button>
+    <button class="cat-tab" onclick="showCat('rackets', this)">Rackets</button>
+    <button class="cat-tab" id="tab-cricket-bats" onclick="showCat('cricket-bats', this)">Cricket bats</button>
+    <button class="cat-tab" id="tab-skates" onclick="showCat('skates', this)">Skates &amp; more</button>
+    <button class="cat-tab" id="tab-free-kids" onclick="showCat('free-kids', this)" style="color:#e53935;">Free for kids</button>
+  </div>
+
+  <div class="shop-grid" id="shopGrid">
+    <!-- Rackets -->
+    <div class="product-card" data-cat="rackets">
+      <div class="product-img">🏸</div>
+      <div class="product-info">
+        <div class="product-name">Yonex Badminton Racket</div>
+        <div class="product-desc">Restrung, good condition. Grip replaced.</div>
+        <div class="product-price">₹350 <span class="original">₹1,200</span></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="rackets">
+      <div class="product-img">🎾</div>
+      <div class="product-info">
+        <div class="product-name">Head Tennis Racket</div>
+        <div class="product-desc">Adult size, freshly strung. Minor cosmetic marks.</div>
+        <div class="product-price">₹500 <span class="original">₹2,500</span></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="rackets">
+      <div class="product-img">🏸</div>
+      <div class="product-info">
+        <div class="product-name">Li-Ning Badminton Racket</div>
+        <div class="product-desc">Junior size. Lightweight, great for beginners.</div>
+        <div class="product-price">₹200 <span class="original">₹900</span></div>
+      </div>
+    </div>
+    <!-- Cricket bats -->
+    <div class="product-card" data-cat="cricket-bats" id="cricket-bats">
+      <div class="product-img">🏏</div>
+      <div class="product-info">
+        <div class="product-name">SG Cricket Bat (Full size)</div>
+        <div class="product-desc">Oiled and re-gripped. No major cracks.</div>
+        <div class="product-price">₹600 <span class="original">₹2,200</span></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="cricket-bats">
+      <div class="product-img">🏏</div>
+      <div class="product-info">
+        <div class="product-name">Kashmir Willow Bat (Size 5)</div>
+        <div class="product-desc">Good for 10–13 year olds. Well maintained.</div>
+        <div class="product-price">₹300 <span class="original">₹1,100</span></div>
+      </div>
+    </div>
+    <!-- Skates -->
+    <div class="product-card" data-cat="skates" id="skates">
+      <div class="product-img">⛸️</div>
+      <div class="product-info">
+        <div class="product-name">Inline Skates (Size 5–6)</div>
+        <div class="product-desc">Bearings cleaned, wheels in good shape.</div>
+        <div class="product-price">₹450 <span class="original">₹1,800</span></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="skates">
+      <div class="product-img">⛸️</div>
+      <div class="product-info">
+        <div class="product-name">Quad Roller Skates (Size 4)</div>
+        <div class="product-desc">Kids size. Brakes replaced. Vibrant red.</div>
+        <div class="product-price">₹350 <span class="original">₹1,400</span></div>
+      </div>
+    </div>
+    <!-- Free for kids -->
+    <div class="product-card" data-cat="free-kids" id="free-kids">
+      <div class="product-img">🎁</div>
+      <div class="product-info">
+        <div class="product-name">Badminton Racket Set (Junior)</div>
+        <div class="product-desc">2 rackets + 3 shuttlecocks. For ages 7–12.</div>
+        <div class="product-price">Free <span class="free-badge">For kids</span></div>
+      </div>
+    </div>
+    <div class="product-card" data-cat="free-kids">
+      <div class="product-img">🏏</div>
+      <div class="product-info">
+        <div class="product-name">Cricket Starter Kit</div>
+        <div class="product-desc">Bat + 2 stumps. For ages 8–14 from low-income families.</div>
+        <div class="product-price">Free <span class="free-badge">For kids</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function toggleDropdown(btn) { btn.closest('li').classList.toggle('open'); }
+
+  function showCat(cat, btn) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  /* Handle hash on load */
+  window.addEventListener('load', function () {
+    const hash = location.hash.replace('#', '');
+    if (hash) {
+      const btn = document.getElementById('tab-' + hash);
+      if (btn) showCat(hash, btn);
+      const el = document.getElementById(hash);
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 200);
+    }
+  });
+</script>
+</body>
+</html>
