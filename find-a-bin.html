@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Bin – ReBounce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ---- Page-specific overrides ---- */
+
+    /* Map road lines via SVG */
+    .map-road { stroke: #c8c9b0; stroke-width: 6; fill: none; stroke-linecap: round; }
+    .map-road-sm { stroke: #d4d5be; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .map-road-major { stroke: #b8b9a0; stroke-width: 10; fill: none; }
+
+    /* Neighbourhood labels on map */
+    .map-label {
+      font-size: 11px;
+      fill: #888;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Water body */
+    .map-water { fill: rgba(170,210,235,.5); stroke: rgba(130,180,210,.4); stroke-width: 1; }
+
+    /* Green patch */
+    .map-park { fill: rgba(160,200,140,.35); }
+
+    /* Sidebar section spacer */
+    .show-label { font-weight: 600; font-size: 13px; color: #555; display: block; margin-bottom: 6px; }
+
+    /* Bin card ID badge */
+    .bin-id-badge {
+      display: inline-block;
+      background: #f0f0ec;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #555;
+      padding: 1px 6px;
+      margin-right: 6px;
+      letter-spacing: .3px;
+    }
+
+    /* Pickup label */
+    .bin-next { font-size: 12px; color: #777; }
+
+    /* Highlighted card dot */
+    .bin-card-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================
+     NAVBAR
+====================================================== -->
+<nav class="navbar" id="navbar">
+  <!-- Logo -->
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <!-- Target / bullseye icon -->
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="4.5" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="10" cy="10" r="1.5" fill="#1a1a1a"/>
+      </svg>
+    </div>
+    <span class="logo-text">Re<span>Bounce</span><sup style="font-size:10px;color:#ccc;">©</sup></span>
+  </a>
+
+  <!-- Desktop nav -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li class="active"><a href="find-a-bin.html">Find a Bin</a></li>
+    <li><a href="donate-gear.html">Donate Gear</a></li>
+
+    <!-- Shop Pre-loved dropdown -->
+    <li>
+      <button class="nav-link-btn" onclick="toggleDropdown(this)" aria-haspopup="true">
+        Shop Pre-loved <span class="arrow">▼</span>
+      </button>
+      <ul class="dropdown-menu">
+        <li>
+          <div class="dropdown-divider">
+            Rackets <span class="sub-arrow">›</span>
+          </div>
+        </li>
+        <li><a href="shop.html#cricket-bats">Cricket bats</a></li>
+        <li><a href="shop.html#skates">Skates &amp; more</a></li>
+        <li><a href="shop.html#free-kids" class="free-kids">Free for kids</a></li>
+      </ul>
+    </li>
+
+    <li><a href="institutions.html">For Institutions</a></li>
+    <li><a href="our-impact.html">Our Impact</a></li>
+  </ul>
+
+  <!-- CTA -->
+  <div class="nav-cta">
+    <a href="apply-for-bin.html" class="btn-apply">Apply for a bin</a>
+  </div>
+
+  <!-- Mobile hamburger -->
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ======================================================
+     IMPACT TICKER
+====================================================== -->
+<div class="impact-ticker" id="impactTicker">
+  <span class="ticker-label">Our Impact (live):</span>
+  <div class="ticker-track" id="tickerTrack">
+    <!-- set 1 -->
+    <span class="ticker-item">Rackets rescued <strong id="countRackets">0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong id="countFree">0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong id="countKg">0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong id="countBins">0</strong></span>
+    <span class="ticker-sep">·</span>
+    <!-- set 2 (duplicate for seamless loop) -->
+    <span class="ticker-item">Rackets rescued <strong>0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Given free <strong>0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Kg recycled <strong>0</strong></span>
+    <span class="ticker-sep">·</span>
+    <span class="ticker-item">Bins installed <strong>0</strong></span>
+    <span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ======================================================
+     FIND A BIN – MAIN LAYOUT
+====================================================== -->
+<main class="page-content">
+  <div class="find-bin-page">
+
+    <!-- ---- LEFT SIDEBAR ---- -->
+    <aside class="find-bin-sidebar">
+      <h1>Find your nearest bin</h1>
+
+      <!-- City selector -->
+      <div class="city-selector">
+        <select id="citySelect" onchange="filterCity(this.value)" aria-label="Select city">
+          <option value="kolkata">City: Kolkata</option>
+          <option value="mumbai">City: Mumbai</option>
+          <option value="delhi">City: Delhi</option>
+          <option value="bengaluru">City: Bengaluru</option>
+        </select>
+      </div>
+
+      <!-- Areas -->
+      <div class="area-list">
+        <div class="area-title">All areas</div>
+        <ul id="areaList">
+          <li onclick="selectArea('all')" class="selected">All areas</li>
+          <li onclick="selectArea('salt-lake')">Salt Lake</li>
+          <li onclick="selectArea('new-town')">New Town</li>
+          <li onclick="selectArea('ballygunge')">Ballygunge</li>
+          <li onclick="selectArea('behala')">Behala</li>
+        </ul>
+      </div>
+
+      <!-- Filters -->
+      <div class="show-filters">
+        <span class="show-label">Show:</span>
+        <div class="filter-checks">
+          <label>
+            <input type="checkbox" id="filterSchools" checked onchange="applyFilters()"/>
+            Schools
+          </label>
+          <label>
+            <input type="checkbox" id="filterClubs" checked onchange="applyFilters()"/>
+            Clubs
+          </label>
+          <label>
+            <input type="checkbox" id="filterSocieties" checked onchange="applyFilters()"/>
+            Societies
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ---- MAP PANEL ---- -->
+    <section class="find-bin-map" id="mapPanel" aria-label="Map of bin locations">
+      <div class="map-grid"></div>
+
+      <!-- SVG roads and labels -->
+      <svg class="map-svg-wrapper" viewBox="0 0 700 540" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+
+        <!-- Park / green areas -->
+        <ellipse class="map-park" cx="540" cy="420" rx="90" ry="60"/>
+        <rect class="map-park" x="80" y="60" width="120" height="70" rx="8"/>
+
+        <!-- Water body -->
+        <ellipse class="map-water" cx="490" cy="390" rx="55" ry="38"/>
+
+        <!-- Major roads -->
+        <line class="map-road-major" x1="0" y1="180" x2="700" y2="180"/>
+        <line class="map-road-major" x1="260" y1="0" x2="260" y2="540"/>
+
+        <!-- Secondary roads -->
+        <line class="map-road" x1="0" y1="90" x2="700" y2="90"/>
+        <line class="map-road" x1="0" y1="310" x2="700" y2="310"/>
+        <line class="map-road" x1="0" y1="430" x2="700" y2="430"/>
+        <line class="map-road" x1="130" y1="0" x2="130" y2="540"/>
+        <line class="map-road" x1="420" y1="0" x2="420" y2="540"/>
+        <line class="map-road" x1="570" y1="0" x2="570" y2="540"/>
+
+        <!-- Minor roads -->
+        <line class="map-road-sm" x1="0" y1="240" x2="700" y2="240"/>
+        <line class="map-road-sm" x1="0" y1="370" x2="700" y2="370"/>
+        <line class="map-road-sm" x1="60" y1="0" x2="60" y2="540"/>
+        <line class="map-road-sm" x1="195" y1="0" x2="195" y2="540"/>
+        <line class="map-road-sm" x1="340" y1="0" x2="340" y2="540"/>
+        <line class="map-road-sm" x1="490" y1="0" x2="490" y2="540"/>
+        <line class="map-road-sm" x1="640" y1="0" x2="640" y2="540"/>
+        <path class="map-road-sm" d="M0,480 Q100,460 200,480 T400,490"/>
+        <path class="map-road-sm" d="M300,0 Q320,80 290,160 Q260,240 300,320"/>
+
+        <!-- Neighbourhood labels -->
+        <text class="map-label" x="20" y="140">Salt Lake</text>
+        <text class="map-label" x="430" y="80">New Town</text>
+        <text class="map-label" x="310" y="280">Ballygunge</text>
+        <text class="map-label" x="20" y="490">Behala</text>
+        <text class="map-label" x="490" y="300">Lake</text>
+      </svg>
+
+      <!-- Bin pins -->
+      <!-- RB-001 Ballygunge – 85% full (red) -->
+      <div class="map-pin red" style="left:38%;top:48%"
+           data-id="RB-001" data-area="ballygunge" data-type="school"
+           onclick="highlightBin('RB-001')" tabindex="0" aria-label="Bin RB-001 Ballygunge">
+        <div class="map-pin-tooltip">RB-001 · Ballygunge School</div>
+      </div>
+
+      <!-- RB-002 Salt Lake – 40% full (amber) -->
+      <div class="map-pin amber" style="left:18%;top:62%"
+           data-id="RB-002" data-area="salt-lake" data-type="club"
+           onclick="highlightBin('RB-002')" tabindex="0" aria-label="Bin RB-002 Salt Lake">
+        <div class="map-pin-tooltip">RB-002 · Salt Lake Sports Club</div>
+      </div>
+
+      <!-- RB-003 New Town – 25% full (green) -->
+      <div class="map-pin green" style="left:62%;top:38%"
+           data-id="RB-003" data-area="new-town" data-type="society"
+           onclick="highlightBin('RB-003')" tabindex="0" aria-label="Bin RB-003 New Town">
+        <div class="map-pin-tooltip">RB-003 · New Town Housing Society</div>
+      </div>
+
+      <!-- RB-004 Behala – 60% full (amber) – extra bin -->
+      <div class="map-pin amber" style="left:72%;top:72%"
+           data-id="RB-004" data-area="behala" data-type="school"
+           onclick="highlightBin('RB-004')" tabindex="0" aria-label="Bin RB-004 Behala">
+        <div class="map-pin-tooltip">RB-004 · Behala School</div>
+      </div>
+
+      <!-- Water / Lake marker (decorative blue) -->
+      <div class="map-pin blue" style="left:70%;top:72%; pointer-events:none;" aria-hidden="true"></div>
+    </section>
+
+    <!-- ---- BIN LIST (RIGHT) ---- -->
+    <aside class="find-bin-list" id="binList" aria-label="List of nearby bins">
+
+      <!-- RB-001 -->
+      <div class="bin-card" id="card-RB-001" data-area="ballygunge" data-type="school" onclick="highlightBin('RB-001')">
+        <div class="bin-card-header">
+          <div class="bin-card-title">
+            <span class="bin-id-badge">RB-001</span>
+            School, Ballygunge
+          </div>
+          <div class="bin-fill-pct">85% full</div>
+          <div class="bin-card-dot" style="background:#ef4444"></div>
+        </div>
+        <div class="fill-bar-wrap">
+          <div class="fill-bar high" style="width:85%"></div>
+        </div>
+        <div class="bin-status urgent">Pickup due today</div>
+      </div>
+
+      <!-- RB-002 -->
+      <div class="bin-card" id="card-RB-002" data-area="salt-lake" data-type="club" onclick="highlightBin('RB-002')">
+        <div class="bin-card-header">
+          <div class="bin-card-title">
+            <span class="bin-id-badge">RB-002</span>
+            Sports club, Salt Lake
+          </div>
+          <div class="bin-fill-pct">40% full</div>
+          <div class="bin-card-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="fill-bar-wrap">
+          <div class="fill-bar medium" style="width:40%"></div>
+        </div>
+        <div class="bin-status ok">Next pickup: Saturday</div>
+      </div>
+
+      <!-- RB-003 -->
+      <div class="bin-card" id="card-RB-003" data-area="new-town" data-type="society" onclick="highlightBin('RB-003')">
+        <div class="bin-card-header">
+          <div class="bin-card-title">
+            <span class="bin-id-badge">RB-003</span>
+            Housing society, New Town
+          </div>
+          <div class="bin-fill-pct">25% full</div>
+          <div class="bin-card-dot" style="background:#22c55e"></div>
+        </div>
+        <div class="fill-bar-wrap">
+          <div class="fill-bar low" style="width:25%"></div>
+        </div>
+        <div class="bin-status ok">Next pickup: Monday</div>
+      </div>
+
+      <!-- RB-004 -->
+      <div class="bin-card" id="card-RB-004" data-area="behala" data-type="school" onclick="highlightBin('RB-004')">
+        <div class="bin-card-header">
+          <div class="bin-card-title">
+            <span class="bin-id-badge">RB-004</span>
+            School, Behala
+          </div>
+          <div class="bin-fill-pct">60% full</div>
+          <div class="bin-card-dot" style="background:#f59e0b"></div>
+        </div>
+        <div class="fill-bar-wrap">
+          <div class="fill-bar medium" style="width:60%"></div>
+        </div>
+        <div class="bin-status ok">Next pickup: Wednesday</div>
+      </div>
+
+    </aside>
+  </div><!-- end .find-bin-page -->
+</main>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">Re<span style="color:#d4e000">Bounce</span></div>
+      <p>Keeping sports equipment out of landfill — and in the hands of kids who need it.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-a-bin.html">Find a Bin</a></li>
+        <li><a href="donate-gear.html">Donate Gear</a></li>
+        <li><a href="shop.html">Shop Pre-loved</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="institutions.html">Schools</a></li>
+        <li><a href="institutions.html">Sports Clubs</a></li>
+        <li><a href="institutions.html">Housing Societies</a></li>
+        <li><a href="apply-for-bin.html">Apply for a Bin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919831057400">+91 98310 57400</a></li>
+        <li><a href="mailto:shrivardhan@agarwal.com">shrivardhan@agarwal.com</a></li>
+        <li><a href="our-impact.html">Our Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ReBounce. All rights reserved.</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+<script>
+  /* ---- Mobile nav toggle ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  /* ---- Dropdown toggle (mobile) ---- */
+  function toggleDropdown(btn) {
+    const li = btn.closest('li');
+    li.classList.toggle('open');
+  }
+
+  /* ---- Highlight bin card + pin ---- */
+  function highlightBin(id) {
+    // Cards
+    document.querySelectorAll('.bin-card').forEach(c => c.classList.remove('highlighted'));
+    const card = document.getElementById('card-' + id);
+    if (card) {
+      card.classList.add('highlighted');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    // Pins – add ring
+    document.querySelectorAll('.map-pin').forEach(p => {
+      p.style.boxShadow = '0 2px 6px rgba(0,0,0,.3)';
+      p.style.zIndex = '';
+    });
+    const pin = document.querySelector(`.map-pin[data-id="${id}"]`);
+    if (pin) {
+      pin.style.boxShadow = '0 0 0 4px rgba(255,255,100,.8), 0 2px 8px rgba(0,0,0,.4)';
+      pin.style.zIndex = '10';
+    }
+  }
+
+  /* ---- Area filter ---- */
+  function selectArea(area) {
+    document.querySelectorAll('#areaList li').forEach(li => li.classList.remove('selected'));
+    event.target.classList.add('selected');
+    applyFilters(area);
+  }
+
+  /* ---- Checkbox filters ---- */
+  function applyFilters(areaOverride) {
+    const area      = areaOverride || getSelectedArea();
+    const schools   = document.getElementById('filterSchools').checked;
+    const clubs     = document.getElementById('filterClubs').checked;
+    const societies = document.getElementById('filterSocieties').checked;
+
+    document.querySelectorAll('.bin-card').forEach(card => {
+      const cardArea = card.dataset.area;
+      const cardType = card.dataset.type;
+      const areaOk   = area === 'all' || cardArea === area;
+      const typeOk   = (cardType === 'school' && schools)
+                    || (cardType === 'club'   && clubs)
+                    || (cardType === 'society' && societies);
+      card.style.display = areaOk && typeOk ? '' : 'none';
+    });
+
+    document.querySelectorAll('.map-pin[data-id]').forEach(pin => {
+      const pinArea = pin.dataset.area;
+      const pinType = pin.dataset.type;
+      const areaOk  = area === 'all' || pinArea === area;
+      const typeOk  = (pinType === 'school' && schools)
+                   || (pinType === 'club'   && clubs)
+                   || (pinType === 'society' && societies);
+      pin.style.display = areaOk && typeOk ? '' : 'none';
+    });
+  }
+
+  function getSelectedArea() {
+    const sel = document.querySelector('#areaList li.selected');
+    if (!sel) return 'all';
+    const txt = sel.textContent.trim().toLowerCase().replace(/\s+/g, '-');
+    return txt === 'all-areas' ? 'all' : txt;
+  }
+
+  /* ---- City change ---- */
+  function filterCity(city) {
+    // For demo, Kolkata shows data; other cities show empty state
+    const binList = document.getElementById('binList');
+    if (city !== 'kolkata') {
+      binList.innerHTML = '<div style="padding:40px 24px;color:#999;text-align:center;">No bins found in this city yet.<br><a href="apply-for-bin.html" style="color:#3a7d44;font-weight:600;">Apply to install one →</a></div>';
+    } else {
+      location.reload();
+    }
+  }
+
+  /* ---- Live counter animation ---- */
+  function animateCounter(el, target, duration) {
+    const start = performance.now();
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      el.textContent = Math.round(progress * target);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Animate to live values (demo targets)
+  window.addEventListener('load', () => {
+    animateCounter(document.getElementById('countRackets'), 342, 2000);
+    animateCounter(document.getElementById('countFree'),    89,  2200);
+    animateCounter(document.getElementById('countKg'),      215, 2400);
+    animateCounter(document.getElementById('countBins'),    12,  1800);
+  });
+
+  /* ---- Keyboard pin access ---- */
+  document.querySelectorAll('.map-pin').forEach(pin => {
+    pin.addEventListener('keypress', e => {
+      if (e.key === 'Enter' || e.key === ' ') highlightBin(pin.dataset.id);
+    });
+  });
+</script>
+
+</body>
+</html>
